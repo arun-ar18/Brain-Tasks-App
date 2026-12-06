@@ -1,0 +1,22 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Docker Hub...
+      - echo "$DOCKERHUB_TOKEN" | docker login --username "$DOCKERHUB_USERNAME" --password-stdin
+
+  build:
+    commands:
+      - echo Building Brain Tasks App Docker image...
+      - docker build -t arunar86/brain-tasks-app:1.0 .
+
+  post_build:
+    commands:
+      - echo Pushing Docker image to Docker Hub...
+      - docker push arunar86/brain-tasks-app:1.0
+      - echo Docker image pushed successfully.
+
+artifacts:
+  files:
+    - '**/*'
