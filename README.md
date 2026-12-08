@@ -1,91 +1,137 @@
-DevOps Practice Project – Dist Directory
+Brain-Tasks-App – AWS DevOps CI/CD Project
 
-This repository contains the production-ready build files (dist folder) for DevOps practice and deployment exercises.
+1. Project Overview
 
-It is intentionally structured to help learners focus on CI/CD pipelines, hosting, containerization, and infrastructure setup rather than application development.
+Brain-Tasks-App is a web application deployed on AWS using Docker, Kubernetes (Amazon EKS), AWS CodeBuild, and AWS CodePipeline.
 
-📁 What This Repository Contains
+The project demonstrates containerization, automated image building, deployment to Kubernetes, and CI/CD pipeline integration.
 
-dist/ – Compiled and production-ready static files
+2. Technologies Used
 
-HTML
+- AWS EC2
+- Amazon EKS
+- Docker
+- Docker Hub
+- Kubernetes
+- AWS CodeBuild
+- AWS CodePipeline
+- AWS CloudWatch
+- Git and GitHub
 
-CSS
+3. Docker Configuration
 
-JavaScript
+The application is packaged using Docker and served through NGINX.
 
-Assets (images, fonts, etc.)
+Docker image:
 
-These files are ready to deploy to:
+`arunar86/brain-tasks-app:1.0`
 
-Web servers (Nginx / Apache)
+Build the image:
 
-Cloud platforms (AWS S3, Azure Blob, GCP Storage)
+```bash
+docker build -t brain-tasks-app:1.0 .
+```
 
-Containerized environments (Docker + Nginx)
+Run locally:
 
-Kubernetes clusters
+```bash
+docker run -d --name brain-tasks-container -p 3000:80 brain-tasks-app:1.0
+```
 
-CI/CD pipeline demonstrations
+Access:
 
-🎯 Purpose of This Repository
+`http://localhost:3000`
 
-This repository is designed for:
+4. Kubernetes Deployment
 
-DevOps beginners
+The application is deployed to Amazon EKS using Kubernetes manifests.
 
-CI/CD practice
+Deployment configuration:
+- Deployment: brain-tasks-deployment
+- Replicas: 2
+- Container Port: 80
+- Namespace: default
 
-Deployment pipeline testing
+Service configuration:
+- Service: brain-tasks-service
+- Type: LoadBalancer
+- Service Port: 3000
+- Target Port: 80
 
-Docker & Kubernetes deployment exercises
+Apply Kubernetes manifests:
 
-Web server configuration practice
+```bash
+kubectl apply -f kubernetes/deployment.yaml
+kubectl apply -f kubernetes/service.yaml
+```
 
-Reverse proxy and load balancer setup
+Verify deployment:
 
-The goal is to simulate real-world deployment scenarios using already built application files.
+```bash
+kubectl get pods -n default
+kubectl get services -n default
+```
 
-❓ Why is there NO package.json?
+5. AWS CodeBuild
 
-You may notice that this repository does not include:
+AWS CodeBuild project:
 
-package.json
+`brain-tasks-build`
 
-node_modules
+The build process:
+1. Retrieves the source code from GitHub.
+2. Authenticates with Docker Hub using stored credentials.
+3. Builds the Docker image.
+4. Pushes the image to Docker Hub.
 
-Source code (src/)
+Build configuration is maintained in `buildspec.yml`.
 
-Build tools configuration
+6. AWS CodePipeline
 
-✅ Reason:
+Pipeline name:
 
-This repository only contains the final production build output (dist), not the development source code.
+`brain-tasks-pipeline`
 
-In a typical project:
+Pipeline stages:
 
-Developers write source code.
+1. **Source:** Retrieves application source code from GitHub.
+2. **Build:** Uses AWS CodeBuild to build and push the Docker image.
+3. **Deploy:** Deploys the Kubernetes manifests to Amazon EKS.
 
-The project is built using tools like:
+The pipeline automates the application build and deployment workflow.
 
-Node.js
+7. CloudWatch Monitoring
 
-Webpack
+AWS CloudWatch is used to monitor CodeBuild execution logs.
 
-Vite
+Build logs can be reviewed through the CloudWatch Logs console to troubleshoot build activities and errors.
 
-React (or other frameworks)
+8. Application Access
 
-A dist/ folder is generated.
+Deployment platform: Amazon EKS
 
-Only the production build is deployed to servers.
+Region: eu-north-1
 
-This repository represents step 4 only.
+Service type: Classic Load Balancer
 
-Since this is already the compiled output:
+Application URL:
 
-No dependencies are required
+http://a857525a0c82f48e483869deed4a0fb3-129782521.eu-north-1.elb.amazonaws.com:3000
 
-No build process is required
+Application status: Successfully deployed and accessible.
 
-No package.json is needed
+9. Project Repository
+
+GitHub:
+
+https://github.com/arun-ar18/Brain-Tasks-App
+
+Docker Hub:
+
+https://hub.docker.com/r/arunar86/brain-tasks-app
+
+10. Project Outcome
+
+Successfully containerized and deployed Brain-Tasks-App on Amazon EKS.
+
+Implemented an automated CI/CD workflow using GitHub, AWS CodeBuild, and AWS CodePipeline, with Docker Hub as the container image repository.
