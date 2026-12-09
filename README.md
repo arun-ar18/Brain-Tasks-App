@@ -135,3 +135,26 @@ https://hub.docker.com/r/arunar86/brain-tasks-app
 Successfully containerized and deployed Brain-Tasks-App on Amazon EKS.
 
 Implemented an automated CI/CD workflow using GitHub, AWS CodeBuild, and AWS CodePipeline, with Docker Hub as the container image repository.
+
+CloudWatch Monitoring
+
+Amazon CloudWatch is integrated with the Amazon EKS cluster to monitor application and infrastructure logs.
+
+Implementation:
+- Installed the Amazon CloudWatch Observability EKS add-on.
+- Configured IAM OIDC provider and IAM service account.
+- Deployed CloudWatch Agent and Fluent Bit.
+- Enabled Kubernetes application log collection.
+- Verified Brain-Tasks-App container logs in CloudWatch Logs.
+
+CloudWatch Log Groups:
+- `/aws/containerinsights/trend-eks-cluster/application`
+- `/aws/containerinsights/trend-eks-cluster/host`
+- `/aws/containerinsights/trend-eks-cluster/dataplane`
+- `/aws/containerinsights/trend-eks-cluster/performance`
+
+Verification:
+
+Successfully retrieved Brain-Tasks-App container logs from CloudWatch, including Kubernetes health-check requests returning HTTP 200.
+
+CloudWatch provides centralized visibility into application logs and EKS cluster activity.
